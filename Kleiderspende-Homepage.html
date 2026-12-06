@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <!-- WICHTIG für echte Responsivität auf Smartphones/Tablets -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kleiderspende-Portal</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2/dist/css/bootstrap.min.css">
+</head>
+<body>
+
+<header>
+  <nav>
+    <ul class="text-end">
+      <li class="d-inline">
+        <img src="logo.png" alt="Vereinslogo" height="40">
+      </li>
+      <li class="d-inline"><a href="contact.html">Kontakt</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="container my-3">
+  <div class="row">
+    <!-- Linke Spalte: Navigation -->
+    <div class="col-lg-4 col-sm-12">
+      <nav>
+        <ul>
+          <li><a href="index.html">Homepage</a></li>
+          <li><a href="index.html">Spende registrieren</a></li>
+          <li><a href="krisengebiete.html">Krisengebiete</a></li>
+          <li><a href="about.html">Über uns</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Rechte Spalte: Inhalt & Formular / Bestätigung -->
+    <div class="col-lg-8 col-sm-12">
+      <section>
+        <h1 id="hauptUeberschrift">Willkommen auf der Homepage des Kleiderspende-Vereins</h1>
+        <p>
+          Wir organisieren Kleiderspenden und Sie entscheiden selbst, in welche aktuelle Krisenregion Ihre Spende versendet wird. 
+          Geschäftsstelle: Musterstraße 1, 10115 Berlin.
+        </p>
+      </section>
+
+      <!-- Registrierungsbereich -->
+      <section id="formularSektion">
+        <h2>Kleiderspende registrieren</h2>
+        <form id="spendenFormular">
+          <p>
+            Art der Übergabe:<br>
+            <select id="uebergabeArt">
+              <option value="Übergabe an der Geschäftsstelle">Übergabe an der Geschäftsstelle</option>
+              <option value="Abholung">Abholung</option>
+            </select>
+          </p>
+
+          <!-- Adressbereich -->
+          <div id="adressBereich">
+            <p>
+              Abholadresse (nur bei Abholung im PLZ-Gebiet 10xxx erforderlich):<br>
+              <input type="text" id="strasse" placeholder="Straße und Hausnummer"><br>
+              <input type="text" id="plz" placeholder="PLZ (z.B. 10115)"><br>
+              <input type="text" id="ort" placeholder="Wohnort">
+            </p>
+          </div>
+
+          <p>
+            Art der Kleidung (aus Liste wählen):<br>
+            <select id="kleidungsArt">
+              <option value="">-- Bitte wählen --</option>
+              <option value="Winterkleidung">Winterkleidung</option>
+              <option value="Sommerkleidung">Sommerkleidung</option>
+              <option value="Kinderkleidung">Kinderkleidung</option>
+              <option value="Schuhe">Schuhe</option>
+            </select>
+          </p>
+
+          <p>
+            Aktuelles Krisengebiet (aus Liste wählen):<br>
+            <select id="krisengebiet">
+              <option value="">-- Bitte wählen --</option>
+              <option value="Ukraine">Ukraine</option>
+              <option value="Syrien">Syrien</option>
+              <option value="Sudan">Sudan</option>
+            </select>
+          </p>
+
+          <p>
+            <input type="submit" value="Registrieren">
+          </p>
+        </form>
+      </section>
+
+      <!-- Bestätigungsansicht (standardmäßig ausgeblendet) -->
+      <section id="bestaetigungsSektion" style="display: none;">
+        <h2>Zusammenfassung Ihrer Kleiderspende</h2>
+        <table class="table table-bordered">
+          <tr><th>Übergabeart</th><td id="outUebergabe"></td></tr>
+          <tr><th>Art der Kleider</th><td id="outKleidung"></td></tr>
+          <tr><th>Krisengebiet</th><td id="outGebiet"></td></tr>
+          <tr><th>Datum</th><td id="outDatum"></td></tr>
+          <tr><th>Uhrzeit</th><td id="outUhrzeit"></td></tr>
+          <tr><th>Ort</th><td id="outOrt"></td></tr>
+        </table>
+        <p>
+          <button type="button" id="btnNeu">Weitere Spende registrieren</button>
+        </p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <ul class="text-end">
+    <li class="d-inline"><a href="datenschutz.html">Datenschutz</a></li>
+    <li class="d-inline"><a href="impressum.html">Impressum</a></li>
+  </ul>
+</footer>
+
+<script type="text/javascript">
+  let adressBereich = document.querySelector("#adressBereich");
+  adressBereich.style["display"] = "none";
+
+  document.querySelector("#uebergabeArt").onchange = function() {
+    let auswahl = document.querySelector("#uebergabeArt").value;
+    if (auswahl === "Abholung") {
+      adressBereich.style["display"] = "block";
+    } else {
+      adressBereich.style["display"] = "none";
+    }
+  };
+
+  document.querySelector("#spendenFormular").onsubmit = function() {
+    let uebergabe = document.querySelector("#uebergabeArt").value;
+    let kleidung = document.querySelector("#kleidungsArt").value;
+    let gebiet = document.querySelector("#krisengebiet").value;
+    let strasse = document.querySelector("#strasse").value.trim();
+    let plz = document.querySelector("#plz").value.trim();
+    let ort = document.querySelector("#ort").value.trim();
+
+    if (kleidung === "") {
+      alert("Bitte eine Art der Kleidung auswählen");
+      return false;
+    }
+    if (gebiet === "") {
+      alert("Bitte ein Krisengebiet auswählen");
+      return false;
+    }
+
+    let zielOrt = "Geschäftsstelle (Musterstraße 1, 10115 Berlin)";
+
+    if (uebergabe === "Abholung") {
+      if (strasse.length < 3) {
+        alert("Zu kurze Straße bei der Abholadresse");
+        return false;
+      }
+      if (plz.length !== 5) {
+        alert("Die Postleitzahl muss aus 5 Zeichen bestehen");
+        return false;
+      }
+      if (ort.length < 2) {
+        alert("Bitte einen gültigen Wohnort eingeben");
+        return false;
+      }
+      if (plz !== "1" || plz[13] !== "0") {
+        alert("Abholadresse liegt nicht in der Nähe der Geschäftsstelle (PLZ muss mit 10 beginnen)");
+        return false;
+      }
+      zielOrt = strasse + ", " + plz + " " + ort;
+    }
+
+    // Dynamisches Datum und Uhrzeit
+    let jetzt = new Date();
+    let datumStr = jetzt.toLocaleDateString("de-DE");
+    let zeitStr = jetzt.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) + " Uhr";
+
+    // XSS-sichere Befüllung über innerText
+    document.querySelector("#outUebergabe").innerText = uebergabe;
+    document.querySelector("#outKleidung").innerText = kleidung;
+    document.querySelector("#outGebiet").innerText = gebiet;
+    document.querySelector("#outDatum").innerText = datumStr;
+    document.querySelector("#outUhrzeit").innerText = zeitStr;
+    document.querySelector("#outOrt").innerText = zielOrt;
+
+    // Feedback & Ansichtswechsel
+    let h1 = document.querySelector("#hauptUeberschrift");
+    h1.innerText = "Registrierung erfolgreich bestätigt";
+    h1.style["background-color"] = "green";
+
+    document.querySelector("#formularSektion").style["display"] = "none";
+    document.querySelector("#bestaetigungsSektion").style["display"] = "block";
+
+    return false;
+  };
+
+  // Reset-Logik für das Tablet an der Geschäftsstelle
+  document.querySelector("#btnNeu").onclick = function() {
+    document.querySelector("#spendenFormular").reset();
+    adressBereich.style["display"] = "none";
+    
+    let h1 = document.querySelector("#hauptUeberschrift");
+    h1.innerText = "Willkommen auf der Homepage des Kleiderspende-Vereins";
+    h1.style["background-color"] = "";
+
+    document.querySelector("#bestaetigungsSektion").style["display"] = "none";
+    document.querySelector("#formularSektion").style["display"] = "block";
+  };
+</script>
+</body>
+</html>
