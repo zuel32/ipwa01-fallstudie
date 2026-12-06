@@ -8,7 +8,7 @@ Dieses Repository enthält die praktische Ausarbeitung zur Fallstudie im Modul *
 
 Die Webanwendung deckt zwei zentrale Szenarien für Spenderinnen und Spender ab sowie eine abschließende Zusammenfassung:
 
-1. **Persönliche Übergabe an der Geschäftsstelle (Tablet-Modus):**
+1. **Persönliche Übergabe an der Geschäftsstelle:**
    * Speziell für die Erfassung an einem vor Ort bereitgestellten Tablet konzipiert.
    * Bei Auswahl von *„Übergabe an der Geschäftsstelle“* wird der Adressbereich dynamisch ausgeblendet.
    * Es müssen lediglich die Art der Kleidung und das gewünschte Krisengebiet aus Dropdown-Listen ausgewählt werden.
